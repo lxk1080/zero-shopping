@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mini Mall
 
-## Getting Started
+微型电商全栈应用 — Next.js 16 单体项目。
 
-First, run the development server:
+## 功能
+
+- **商品浏览**：列表、详情、搜索、分类筛选、排序、分页
+- **用户认证**：注册、登录、JWT + httpOnly cookie
+- **购物车**：游客 / 登录用户购物车，登录自动合并
+- **订单系统**：下单、模拟支付、取消（库存回补）
+- **后台管理**：商品 CRUD、分类管理、订单管理、图片上传
+
+## 技术栈
+
+| 层 | 技术 |
+|----|------|
+| 框架 | Next.js 16.3 (App Router + Turbopack) |
+| 语言 | TypeScript 5 |
+| ORM | Prisma 5.22 |
+| 数据库 | SQLite |
+| CSS | TailwindCSS 4 |
+| 认证 | jose (JWT) + bcryptjs |
+| 校验 | zod |
+
+## 快速开始
 
 ```bash
+# 安装依赖
+npm install
+
+# 初始化数据库
+npx prisma migrate dev --name init
+
+# 填充种子数据
+npx prisma db seed
+
+# 启动开发服务器
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+访问 http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 种子账号
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 角色 | 邮箱 | 密码 |
+|------|------|------|
+| 管理员 | admin@mini-mall.dev | admin123 |
+| 用户 | user@mini-mall.dev | user123 |
 
-## Learn More
+## 项目结构
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/                 # Next.js App Router
+├── (store)/         # 前台（首页/商品/购物车/订单/搜索）
+├── (auth)/          # 认证（登录/注册）
+├── admin/           # 后台管理
+└── api/upload/      # 图片上传
+lib/                 # 工具库
+├── prisma.ts        # PrismaClient 单例
+├── auth.ts          # JWT + session
+├── validations.ts   # zod schema
+└── actions/         # Server Actions
+components/          # 公共组件
+├── ui/              # Button, Input, Badge...
+├── store/           # Header, ProductCard, CartBadge...
+├── admin/           # AdminSidebar, ProductForm...
+└── auth/            # LoginForm, RegisterForm
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 常用命令
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev           # 开发服务器 (Turbopack)
+npm run build         # 生产构建
+npx prisma studio     # 数据库面板
+npx prisma db seed    # 填充种子数据
+```
 
-## Deploy on Vercel
+## 设计文档
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+详见 `docs/` 目录，包括架构设计、概要设计、详细设计。
