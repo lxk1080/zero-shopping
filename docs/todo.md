@@ -1,22 +1,22 @@
 # Mini Mall — 开发 TODO 列表
 
-> 状态：⏳ 待开始 | 最后更新：2026-08-05
+> 状态：🚧 进行中 | 最后更新：2026-08-05
 
 ---
 
 ## P0 — 基础设施与数据库
 
-- [ ] **P0.1** 创建 Next.js 16 项目（`create-next-app`，TS + Tailwind + App Router + Turbopack）
-- [ ] **P0.2** 安装依赖：prisma, @prisma/client, jose, bcryptjs, zod, slugify
-- [ ] **P0.3** 配置 `.env`（DATABASE_URL, JWT_SECRET）
-- [ ] **P0.4** 编写 `prisma/schema.prisma`（6 个模型 + 4 个枚举）
-- [ ] **P0.5** 执行 `prisma migrate dev --name init`
-- [ ] **P0.6** 编写 `prisma/seed.ts`（1 管理员 + 1 用户 + 6 分类 + 30 商品）
-- [ ] **P0.7** 配置 seed 执行方式，运行 `npx prisma db seed`
-- [ ] **P0.8** 创建 `lib/prisma.ts`（PrismaClient 单例）
-- [ ] **P0.9** 创建 `lib/types.ts`（公共类型定义）
-- [ ] **P0.10** 配置 `next.config.ts`（picsum remotePatterns）
-- [ ] **P0.11** 验证：`npm run dev` 正常启动，`npx prisma studio` 可查看数据
+- [x] **P0.1** 创建 Next.js 16 项目（`create-next-app`，TS + Tailwind + App Router + Turbopack）
+- [x] **P0.2** 安装依赖：prisma, @prisma/client, jose, bcryptjs, zod, slugify
+- [x] **P0.3** 配置 `.env`（DATABASE_URL, JWT_SECRET）
+- [x] **P0.4** 编写 `prisma/schema.prisma`（6 个模型 + 4 个枚举）
+- [x] **P0.5** 执行 `prisma migrate dev --name init`
+- [x] **P0.6** 编写 `prisma/seed.ts`（1 管理员 + 1 用户 + 6 分类 + 30 商品）
+- [x] **P0.7** 配置 seed 执行方式，运行 `npx prisma db seed`
+- [x] **P0.8** 创建 `lib/prisma.ts`（PrismaClient 单例）
+- [x] **P0.9** 创建 `lib/types.ts`（公共类型定义）
+- [x] **P0.10** 配置 `next.config.ts`（picsum remotePatterns）
+- [x] **P0.11** 验证：`npm run dev` 正常启动，`npx prisma studio` 可查看数据
 
 ---
 

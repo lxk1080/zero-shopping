@@ -16,7 +16,7 @@ npx create-next-app@latest mini-mall --typescript --tailwind --eslint --app --sr
 
 ```bash
 # 数据库
-npm install prisma @prisma/client
+npm install prisma@^5 @prisma/client@^5
 npx prisma init --datasource-provider sqlite
 
 # 认证
@@ -26,9 +26,11 @@ npm install -D @types/bcryptjs
 # 校验
 npm install zod
 
-# 工具（可选）
-npm install slugify  # 生成 slug
+# seed 运行器
+npm install -D tsx
 ```
+
+> **注意**：必须安装 Prisma 5.x（`prisma@^5 @prisma/client@^5`）。Prisma 7.x 移除了内置 SQLite 引擎，需要独立安装 libsql 驱动适配器，增加不必要的复杂度。
 
 ### 1.3 环境变量 (.env)
 

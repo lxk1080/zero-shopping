@@ -1,6 +1,6 @@
 # Mini Mall — 架构设计方案
 
-> 技术栈：Next.js 16 (App Router) + TypeScript 5 + Prisma 5 + SQLite + TailwindCSS 4
+> 技术栈：Next.js 16.3 (App Router) + TypeScript 5 + Prisma 5.22 + SQLite + TailwindCSS 4
 > 原则：全栈单体、微型优先、Server Actions 优先、不过度设计
 
 ---

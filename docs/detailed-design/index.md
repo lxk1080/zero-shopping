@@ -146,6 +146,7 @@ export type PaginatedResult<T> = {
 
 | 约束 | 说明 |
 |------|------|
+| **Prisma 锁定 5.x** | 7.x 移除内置 SQLite 引擎，需 libsql 适配器，不必要。安装时指定 `prisma@^5 @prisma/client@^5` |
 | **SQLite `mode: 'insensitive'` 不可用** | 仅 MySQL/PostgreSQL 支持。中文搜索无影响，英文搜索用 contains |
 | **Next 16 `params`/`searchParams` 是 Promise** | 页面组件必须 `await params` / `await searchParams` |
 | **bcrypt 用 `bcryptjs`** | 原生 bcrypt 在 Windows + Turbopack 下可能编译失败 |

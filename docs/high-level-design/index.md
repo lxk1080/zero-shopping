@@ -46,7 +46,7 @@ Mini Mall 是一个微型电商系统，目标是小而美、快速启动、易�
 |----|------|------|
 | 前端框架 | Next.js 16 (App Router) | React 19, RSC, Server Actions |
 | 语言 | TypeScript 5 | 全栈类型安全 |
-| ORM | Prisma 5 | Schema-first, 自动迁移 |
+| ORM | Prisma 5.22 | Schema-first, 自动迁移，内置 SQLite 引擎 |
 | 数据库 | SQLite | 单文件，零配置 |
 | CSS | TailwindCSS 4 | 原子化样式 |
 | 认证 | jose (JWT) + bcryptjs | httpOnly cookie |
