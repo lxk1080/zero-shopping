@@ -11,6 +11,6 @@
      "Bash(rm -rf *)"
    ]
   },
-  "model": "sonnet",
+  "model": "haiku",
   "autoCompactThreshold": 80
 }
