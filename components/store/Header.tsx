@@ -24,8 +24,11 @@ export async function Header() {
         <div className="flex items-center gap-3">
           <CartBadge />
           {session ? (
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex items-center gap-3 text-sm">
               <span className="text-zinc-500">{session.name}</span>
+              <Link href="/orders" className="text-zinc-500 hover:text-zinc-900 transition-colors">
+                我的订单
+              </Link>
               {session.role === 'ADMIN' && (
                 <Link href="/admin" className="text-zinc-500 hover:text-zinc-900 transition-colors">
                   后台
