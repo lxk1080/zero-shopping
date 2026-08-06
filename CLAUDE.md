@@ -109,7 +109,7 @@ components/
 | 阶段 | 状态 | 内容 |
 |------|------|------|
 | P0 基础设施 | ✅ 完成 | 项目脚手架、Prisma schema、seed |
-| P1 认证 | ⏳ 待开始 | JWT、middleware、login/register |
+| P1 认证 | ⏳ 待开始 | JWT、proxy、login/register |
 | P2 商品浏览 | ⏳ 待开始 | 列表/详情/搜索/分类筛选 |
 | P3 购物车 | ⏳ 待开始 | guestToken、CRUD、登录合并 |
 | P4 订单 | ⏳ 待开始 | 下单事务、模拟支付、取消 |

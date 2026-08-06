@@ -10,7 +10,7 @@
 | 编号 | 模块 | 文档 | 功能范围 | 实施阶段 |
 |------|------|------|----------|----------|
 | M0 | 基础设施与数据库 | [infrastructure.md](infrastructure.md) | 项目脚手架、Prisma schema、seed 脚本、公共工具 | P0 |
-| M1 | 认证模块 | [auth.md](auth.md) | 注册/登录/登出、JWT 签发/验签、middleware 权限拦截 | P1 |
+| M1 | 认证模块 | [auth.md](auth.md) | 注册/登录/登出、JWT 签发/验签、proxy 权限拦截 | P1 |
 | M2 | 商品浏览模块 | [product.md](product.md) | 商品列表/详情/搜索、分类筛选、分页排序、ProductCard/Grid 组件 | P2 |
 | M3 | 购物车模块 | [cart.md](cart.md) | 加购/改数量/删除、guestToken 游客车、登录合并、购物车页面 | P3 |
 | M4 | 订单模块 | [order.md](order.md) | 下单事务、订单列表/详情、模拟支付、取消回补库存 | P4 |

@@ -11,7 +11,7 @@
 | 注册 | 邮箱 + 密码 + 昵称，密码 bcryptjs 哈希，自动登录 |
 | 登录 | 邮箱 + 密码，jose JWT 签发，httpOnly cookie |
 | 登出 | 清除 session cookie |
-| 权限 | 三层校验：middleware → 页面 → Server Action |
+| 权限 | 三层校验：proxy → 页面 → Server Action |
 | 游客购物车合并 | 登录时自动合并 guest_cart → 用户购物车 |
 
 ---
@@ -108,7 +108,7 @@ export async function requireAdmin() {
 
 ---
 
-## 3. Middleware 权限拦截 (`middleware.ts`)
+## 3. Proxy 权限拦截 (`proxy.ts`)
 
 ```typescript
 import { NextRequest, NextResponse } from 'next/server'
@@ -116,7 +116,7 @@ import { jwtVerify } from 'jose'
 
 const secret = new TextEncoder().encode(process.env.JWT_SECRET!)
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const token = request.cookies.get('session')?.value
   let isAdmin = false
 
@@ -144,7 +144,7 @@ export const config = {
 }
 ```
 
-> **前台受保护页面**（/checkout、/orders）不在 middleware 拦截，而是在页面组件内调用 `requireUser()`，这样已登录用户访问 `/cart` 等公开页面不会被反复重定向。
+> **前台受保护页面**（/checkout、/orders）不在 proxy 拦截，而是在页面组件内调用 `requireUser()`，这样已登录用户访问 `/cart` 等公开页面不会被反复重定向。
 
 ---
 

@@ -21,7 +21,7 @@
 │           │  Server Components 直接查 DB  │          │
 │           └──────────────┬──────────────┘          │
 │   ┌──────────────────────┼──────────────────────┐  │
-│   │  middleware.ts（JWT 校验，拦截 /admin/*）      │  │
+│   │  proxy.ts（JWT 校验，拦截 /admin/*）           │  │
 │   └──────────────────────┼──────────────────────┘  │
 └───────────────────────────┼─────────────────────────┘
                             ▼
@@ -122,7 +122,7 @@ User ───┬── CartItem ─── Product ─── Category
 
 | 层级 | 机制 | 拦截范围 |
 |------|------|----------|
-| 中间件 | `middleware.ts` → 读 cookie → jose 验签 | `/admin/*` 重定向 |
+| 中间件 | `proxy.ts` → 读 cookie → jose 验签 | `/admin/*` 重定向 |
 | 页面/布局 | `requireUser()` / `requireAdmin()` | 结算/订单页、admin layout |
 | Server Action | action 内二次校验 | 防绕过中间件直调 |
 
@@ -195,7 +195,7 @@ components/
 | 阶段 | 内容 | 验收标准 |
 |------|------|----------|
 | **P0 脚手架** | create-next-app → Prisma + SQLite → schema → seed → prisma 单例 | `npm run dev` 能查看到 seed 商品 |
-| **P1 认证** | JWT 签发/校验 + middleware + login/register 页 + seed 管理员 | 注册/登录/登出；/admin 未登录被拦 |
+| **P1 认证** | JWT 签发/校验 + proxy + login/register 页 + seed 管理员 | 注册/登录/登出；/admin 未登录被拦 |
 | **P2 商品浏览** | 首页列表 + 分类筛选 + 分页 + 排序 + 详情 + 搜索 + ProductCard/Grid | 所有浏览入口可用 |
 | **P3 购物车** | guestToken + cart actions + 购物车页 + Header 角标 + 登录合并 | 游客加购→登录后合并无重复 |
 | **P4 订单** | checkout + 下单事务 + 订单列表/详情 + 模拟支付 + 取消回补库存 | 下单后库存减少、购物车清空、快照正确 |
@@ -213,7 +213,7 @@ components/
 | `prisma/schema.prisma` | 全部数据模型（P0 第一步） |
 | `lib/prisma.ts` | PrismaClient 单例 |
 | `lib/auth.ts` | JWT 签发/校验/getSession/requireUser/requireAdmin |
-| `middleware.ts` | /admin/* 拦截 |
+| `proxy.ts` | /admin/* 拦截 |
 | `lib/actions/order.ts` | 下单事务（业务最复杂） |
 | `lib/actions/cart.ts` | 购物车增删改 |
 | `lib/actions/auth.ts` | 登录注册登出 |

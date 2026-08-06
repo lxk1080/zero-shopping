@@ -35,7 +35,7 @@ Mini Mall 是一个微型电商系统，目标是小而美、快速启动、易�
 │           │  Prisma Client   │           │
 │           └────────┬────────┘           │
 │                    │                    │
-│  middleware.ts     │                    │
+│  proxy.ts          │                    │
 │  (JWT /admin/*)    │                    │
 └────────────────────┼────────────────────┘
                      ▼
@@ -60,7 +60,7 @@ Mini Mall 是一个微型电商系统，目标是小而美、快速启动、易�
 ```
 Mini Mall
 ├── 基础设施模块    # Prisma schema, seed, 项目脚手架, 公共工具
-├── 认证模块        # 注册/登录/登出, JWT, middleware 权限
+├── 认证模块        # 注册/登录/登出, JWT, proxy 权限
 ├── 商品浏览模块    # 列表, 详情, 搜索, 分类筛选, 分页排序
 ├── 购物车模块      # 加购/改数量/删除, 游客车, 登录合并
 ├── 订单模块        # 下单事务, 订单列表/详情, 模拟支付, 取消
@@ -222,7 +222,7 @@ Mini Mall
 | 密码存储 | bcryptjs 10 轮哈希 |
 | Session | JWT httpOnly + sameSite:lax cookie |
 | CSRF | SameSite cookie + Server Actions 内置 Origin 校验 |
-| 权限 | middleware + 页面内 + Action 内三层校验 |
+| 权限 | proxy + 页面内 + Action 内三层校验 |
 | 文件上传 | 类型白名单 + 大小限制 |
 | SQL 注入 | Prisma 参数化查询，天然防注入 |
 
