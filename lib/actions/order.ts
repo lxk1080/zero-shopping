@@ -40,6 +40,7 @@ export async function createOrderAction(
   }
 
   // 3. 事务：校验 → 扣库存 → 建单 → 清购物车
+  let orderId = ''
   try {
     const order = await prisma.$transaction(async (tx) => {
       // 逐项校验
@@ -104,17 +105,19 @@ export async function createOrderAction(
       return order
     })
 
-    revalidatePath('/cart')
-    revalidatePath('/orders')
-    revalidatePath('/')
-
-    redirect(`/orders/${order.id}`)
+    orderId = order.id
   } catch (e) {
     if (e instanceof Error) {
       return { error: e.message }
     }
     return { error: '下单失败，请重试' }
   }
+
+  revalidatePath('/cart')
+  revalidatePath('/orders')
+  revalidatePath('/')
+
+  redirect(`/orders/${orderId}`)
 }
 
 export async function payOrderAction(orderId: string) {
